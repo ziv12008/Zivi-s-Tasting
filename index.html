@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>זיו רון · טעימות יין פרטיות אצלכם בבית</title>
+<meta name="description" content="זיו רון — ערבי יין פרטיים מודרכים אצלכם בבית. חוויה אלגנטית, נגישה ומותאמת אישית. אזור תל אביב והמרכז.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@400;500;700;900&family=Assistant:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --wine:#4A1322;
+    --wine-deep:#360D18;
+    --gold:#C2A05A;
+    --gold-soft:#D9C28C;
+    --cream:#F6EFE3;
+    --cream-2:#EFE5D3;
+    --ink:#2B1A18;
+    --muted:#7A6A60;
+    --wa:#1FA855;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:'Assistant',sans-serif;
+    background:var(--cream);
+    color:var(--ink);
+    line-height:1.7;
+    overflow-x:hidden;
+    -webkit-font-smoothing:antialiased;
+    padding-bottom:72px; /* room for sticky mobile bar */
+  }
+  h1,h2,h3{font-family:'Frank Ruhl Libre',serif;font-weight:700;line-height:1.15;letter-spacing:-.01em}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+
+  /* grain texture overlay */
+  body::before{
+    content:"";position:fixed;inset:0;pointer-events:none;z-index:9999;opacity:.04;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  /* ===== HERO ===== */
+  .hero{
+    position:relative;
+    background:radial-gradient(120% 120% at 80% 0%,#5E1A2C 0%,var(--wine) 45%,var(--wine-deep) 100%);
+    color:var(--cream);
+    padding:64px 0 84px;
+    overflow:hidden;
+  }
+  .hero::after{
+    content:"";position:absolute;left:-15%;bottom:-30%;width:60%;height:120%;
+    background:radial-gradient(circle,rgba(194,160,90,.16),transparent 60%);
+    pointer-events:none;
+  }
+  .brandline{
+    display:flex;align-items:center;gap:12px;margin-bottom:30px;
+    opacity:0;transform:translateY(12px);animation:rise .7s .05s forwards;
+  }
+  .brandline .mono{
+    width:42px;height:42px;border-radius:50%;flex:none;
+    border:1px solid rgba(217,194,140,.55);
+    display:flex;align-items:center;justify-content:center;
+    font-family:'Frank Ruhl Libre',serif;font-weight:700;color:var(--gold-soft);font-size:1rem;
+  }
+  .brandline .name{font-family:'Frank Ruhl Libre',serif;font-weight:700;color:#fff;font-size:1.05rem;letter-spacing:.01em}
+  .brandline .role{color:var(--gold-soft);font-size:.82rem;letter-spacing:.04em}
+  .eyebrow{
+    display:inline-block;font-size:.82rem;letter-spacing:.22em;text-transform:uppercase;
+    color:var(--gold-soft);font-weight:600;margin-bottom:18px;
+    border:1px solid rgba(217,194,140,.4);padding:7px 16px;border-radius:999px;
+    opacity:0;transform:translateY(12px);animation:rise .7s .14s forwards;
+  }
+  .hero h1{
+    font-size:clamp(2.4rem,8vw,4.2rem);font-weight:900;color:#fff;margin-bottom:18px;
+    opacity:0;transform:translateY(16px);animation:rise .7s .24s forwards;
+  }
+  .hero h1 .accent{color:var(--gold-soft)}
+  .hero .sub{
+    font-size:clamp(1.05rem,4.2vw,1.32rem);color:rgba(246,239,227,.88);max-width:640px;
+    opacity:0;transform:translateY(16px);animation:rise .7s .34s forwards;
+  }
+  /* elegant hero panel (drop a real photo in later) */
+  .hero .photo{
+    margin:36px 0 32px;height:240px;border-radius:18px;position:relative;
+    background:linear-gradient(135deg,rgba(194,160,90,.22),rgba(54,13,24,.55));
+    border:1px solid rgba(217,194,140,.3);
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;
+    color:rgba(246,239,227,.85);overflow:hidden;
+    opacity:0;transform:translateY(16px);animation:rise .7s .44s forwards;
+  }
+  .hero .photo::before{
+    content:"";position:absolute;inset:0;
+    background:repeating-linear-gradient(45deg,rgba(255,255,255,.03) 0 14px,transparent 14px 28px);
+    pointer-events:none;
+  }
+  .hero .photo .glass{font-size:2.4rem;line-height:1}
+  .hero .photo .cap{font-size:.92rem;letter-spacing:.16em;text-transform:uppercase;color:var(--gold-soft)}
+  @keyframes rise{to{opacity:1;transform:translateY(0)}}
+
+  /* ===== WHATSAPP CTA ===== */
+  .wa-btn{
+    display:inline-flex;align-items:center;gap:10px;
+    background:var(--wa);color:#fff;font-weight:700;font-size:1.05rem;
+    padding:15px 28px;border-radius:999px;text-decoration:none;
+    box-shadow:0 8px 24px rgba(31,168,85,.35);transition:transform .2s,box-shadow .2s;
+  }
+  .wa-btn:hover{transform:translateY(-2px);box-shadow:0 12px 30px rgba(31,168,85,.45)}
+  .wa-btn svg{width:22px;height:22px;fill:#fff}
+  .hero .wa-btn{opacity:0;transform:translateY(16px);animation:rise .7s .56s forwards}
+
+  /* ===== SECTIONS ===== */
+  section{padding:64px 0}
+  .section-label{
+    font-size:.78rem;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);
+    font-weight:700;margin-bottom:14px;
+  }
+  h2{font-size:clamp(1.8rem,6vw,2.6rem);color:var(--wine);margin-bottom:22px}
+  p.lead{font-size:1.12rem;color:var(--ink);max-width:680px}
+  .muted{color:var(--muted)}
+
+  .divider{height:1px;background:linear-gradient(90deg,transparent,var(--gold-soft),transparent);max-width:1080px;margin:0 auto}
+
+  /* who-for cards */
+  .cards{display:grid;grid-template-columns:1fr;gap:16px;margin-top:30px}
+  .card{
+    background:#fff;border:1px solid var(--cream-2);border-radius:16px;padding:26px;
+    box-shadow:0 4px 18px rgba(74,19,34,.05);
+  }
+  .card .ic{font-size:1.6rem;margin-bottom:10px}
+  .card h3{font-size:1.2rem;color:var(--wine);margin-bottom:6px}
+  .card p{color:var(--muted);font-size:.98rem}
+
+  /* how it works */
+  .steps{counter-reset:s;margin-top:30px;display:grid;gap:20px}
+  .step{position:relative;background:#fff;border-radius:16px;padding:26px;border:1px solid var(--cream-2)}
+  .step::before{
+    counter-increment:s;content:counter(s);
+    position:absolute;top:-14px;inset-inline-start:20px;
+    width:38px;height:38px;border-radius:50%;
+    background:var(--wine);color:var(--gold-soft);
+    display:flex;align-items:center;justify-content:center;font-weight:800;font-family:'Frank Ruhl Libre',serif;
+  }
+  .step h3{font-size:1.15rem;color:var(--wine);margin:6px 0 6px}
+  .step p{color:var(--muted);font-size:.98rem}
+
+  /* signature experience */
+  .signature{
+    background:var(--wine);color:var(--cream);border-radius:22px;padding:48px 30px;text-align:center;
+    margin-top:8px;position:relative;overflow:hidden;
+  }
+  .signature::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 70% 20%,rgba(194,160,90,.18),transparent 55%);pointer-events:none}
+  .signature h2{color:#fff;margin-bottom:16px}
+  .signature p{color:rgba(246,239,227,.88);max-width:600px;margin:0 auto;font-size:1.1rem}
+  .signature .quote{font-family:'Frank Ruhl Libre',serif;font-style:italic;font-size:1.3rem;color:var(--gold-soft);margin-top:26px}
+
+  /* trust row */
+  .trust{display:grid;grid-template-columns:1fr;gap:16px;margin-top:30px}
+  .trust .t{
+    background:#fff;border:1px solid var(--cream-2);border-radius:16px;padding:24px;text-align:center;
+    box-shadow:0 4px 18px rgba(74,19,34,.05);
+  }
+  .trust .t .ic{font-size:1.5rem;margin-bottom:8px}
+  .trust .t h3{font-size:1.08rem;color:var(--wine);margin-bottom:4px}
+  .trust .t p{color:var(--muted);font-size:.94rem}
+
+  /* pricing */
+  .plans{display:grid;grid-template-columns:1fr;gap:18px;margin-top:30px}
+  .plan{
+    background:#fff;border:1px solid var(--cream-2);border-radius:18px;padding:30px 26px;
+    box-shadow:0 4px 18px rgba(74,19,34,.05);position:relative;
+  }
+  .plan.featured{
+    background:linear-gradient(160deg,var(--wine),var(--wine-deep));color:var(--cream);
+    border-color:rgba(217,194,140,.4);
+  }
+  .plan .tag{
+    position:absolute;top:18px;inset-inline-end:18px;
+    font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;font-weight:700;
+    background:var(--gold);color:var(--wine-deep);padding:5px 12px;border-radius:999px;
+  }
+  .plan .pname{font-family:'Frank Ruhl Libre',serif;font-size:1.45rem;font-weight:700;color:var(--wine);margin-bottom:6px}
+  .plan.featured .pname{color:#fff}
+  .plan .price{font-family:'Frank Ruhl Libre',serif;font-size:2.4rem;font-weight:900;color:var(--ink);line-height:1}
+  .plan.featured .price{color:var(--gold-soft)}
+  .plan .price small{font-size:.95rem;font-weight:600;color:var(--muted)}
+  .plan.featured .price small{color:rgba(246,239,227,.75)}
+  .plan ul{list-style:none;margin:18px 0 0;display:grid;gap:10px}
+  .plan li{display:flex;align-items:flex-start;gap:10px;font-size:.98rem;color:var(--muted)}
+  .plan.featured li{color:rgba(246,239,227,.9)}
+  .plan li::before{content:"●";color:var(--gold);font-size:.7rem;line-height:1.6;flex:none}
+  .addon{
+    margin-top:18px;background:#fff;border:1px dashed var(--gold);border-radius:16px;
+    padding:20px 24px;display:flex;align-items:center;gap:14px;
+  }
+  .addon .ic{font-size:1.6rem;flex:none}
+  .addon h3{font-size:1.08rem;color:var(--wine);margin-bottom:2px}
+  .addon p{color:var(--muted);font-size:.94rem}
+  .price-note{margin-top:16px;font-size:.9rem;color:var(--muted);text-align:center}
+
+  /* concepts */
+  .intro{font-size:1.08rem;color:var(--ink);max-width:700px;margin-top:6px}
+  .concepts{display:grid;grid-template-columns:1fr;gap:16px;margin-top:30px}
+
+  /* add-ons grid */
+  .addons{display:grid;grid-template-columns:1fr;gap:14px;margin-top:18px}
+
+  /* dinner note */
+  .note-dinner{
+    margin-top:20px;background:var(--wine);color:var(--cream);border-radius:18px;
+    padding:26px;display:flex;align-items:flex-start;gap:14px;position:relative;overflow:hidden;
+  }
+  .note-dinner::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 85% 15%,rgba(194,160,90,.16),transparent 55%);pointer-events:none}
+  .note-dinner .ic{font-size:1.8rem;flex:none}
+  .note-dinner h3{color:#fff;font-size:1.15rem;margin-bottom:5px}
+  .note-dinner p{color:rgba(246,239,227,.88);font-size:.97rem}
+
+  /* final cta */
+  .final{
+    background:linear-gradient(160deg,var(--wine-deep),var(--wine));color:var(--cream);
+    text-align:center;border-radius:24px;padding:56px 28px;
+  }
+  .final h2{color:#fff;margin-bottom:14px}
+  .final p{color:rgba(246,239,227,.88);max-width:540px;margin:0 auto 28px}
+
+  footer{padding:40px 0 22px;text-align:center;color:var(--muted);font-size:.88rem}
+  footer .fname{font-family:'Frank Ruhl Libre',serif;color:var(--wine);font-size:1.15rem;font-weight:700;margin-bottom:6px}
+  footer a{color:var(--wine);text-decoration:none;font-weight:600}
+
+  /* sticky mobile bar */
+  .sticky{
+    position:fixed;inset-inline:0;bottom:0;z-index:100;
+    background:rgba(54,13,24,.96);backdrop-filter:blur(8px);
+    padding:12px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px;
+    border-top:1px solid rgba(217,194,140,.25);
+  }
+  .sticky .label{color:var(--cream);font-size:.9rem;font-weight:600}
+  .sticky .wa-btn{padding:11px 20px;font-size:.95rem}
+
+  @media(min-width:760px){
+    .cards{grid-template-columns:repeat(3,1fr)}
+    .trust{grid-template-columns:repeat(3,1fr)}
+    .steps{grid-template-columns:repeat(2,1fr)}
+    .concepts{grid-template-columns:repeat(2,1fr)}
+    .addons{grid-template-columns:1fr 1fr}
+    body{padding-bottom:0}
+    .sticky{display:none}
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="wrap">
+    <div class="brandline">
+      <span class="mono">ז״ר</span>
+      <div>
+        <div class="name">זיו רון</div>
+        <div class="role">מנחה טעימות יין · אזור המרכז</div>
+      </div>
+    </div>
+    <span class="eyebrow">טעימות יין פרטיות · אצלכם בבית</span>
+    <h1>היין הכי טוב בערב<br><span class="accent">הוא זה שתזכרו</span></h1>
+    <p class="sub">חוויית טעימה מודרכת אצלכם בבית — אלגנטית, נגישה ומותאמת אישית. יינות נבחרים, ידע אמיתי, וערב שיישאר אתכם הרבה אחרי הכוס האחרונה.</p>
+
+    <!-- Drop a real photo here later: replace this whole .photo block with <img src="your-photo.jpg" class="photo" alt="זיו רון"> -->
+    <div class="photo">
+      <span class="glass">🍷</span>
+      <span class="cap">זיו רון · מנחה טעימות</span>
+    </div>
+
+    <a class="wa-btn" href="https://wa.me/972585250201?text=%D7%94%D7%99%D7%99%20%D7%96%D7%99%D7%95%2C%20%D7%A8%D7%90%D7%99%D7%AA%D7%99%20%D7%90%D7%AA%20%D7%94%D7%93%D7%A3%20%D7%A9%D7%9C%20%D7%98%D7%A2%D7%99%D7%9E%D7%95%D7%AA%20%D7%94%D7%99%D7%99%D7%9F%20%D7%94%D7%A4%D7%A8%D7%98%D7%99%D7%95%D7%AA%20%E2%80%94%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A4%D7%A8%D7%98%D7%99%D7%9D" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15l-1.3 4.7 4.8-1.3A10 10 0 1 0 12 2zm5.8 14.2c-.2.7-1.4 1.3-2 1.4-.5.1-1.2.1-1.9-.1-1.6-.5-3.8-1.7-5.5-3.9-.7-.9-1.3-1.9-1.3-2.9 0-1 .5-1.5.7-1.7.2-.2.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.7 1.7c.1.2 0 .4-.1.5l-.4.5c-.1.1-.2.3-.1.5.2.5.7 1.2 1.3 1.7.7.6 1.3.8 1.6.9.2.1.4 0 .5-.1l.6-.7c.1-.2.3-.2.5-.1l1.6.8c.2.1.4.2.4.3.1.2.1.5 0 .8z"/></svg>
+      דברו איתי בוואטסאפ
+    </a>
+  </div>
+</header>
+
+<!-- WHO IT'S FOR -->
+<section>
+  <div class="wrap">
+    <div class="section-label">למי זה מתאים</div>
+    <h2>ערב מיוחד — בלי לצאת מהבית</h2>
+    <div class="cards">
+      <div class="card">
+        <div class="ic">🥂</div>
+        <h3>חגיגות פרטיות</h3>
+        <p>יום הולדת, ערב זוגי או מפגש חברים — חוויה שמרוממת את הערב מעל "עוד ארוחה בחוץ".</p>
+      </div>
+      <div class="card">
+        <div class="ic">🍷</div>
+        <h3>אוהבי יין וסקרנים</h3>
+        <p>תמיד רציתם להבין יין לעומק ובנוחות — כאן תגלו עד כמה זה נגיש ומהנה.</p>
+      </div>
+      <div class="card">
+        <div class="ic">🤝</div>
+        <h3>ערבי צוות אינטימיים</h3>
+        <p>גיבוש קטן ואיכותי, עם תוכן אמיתי ואווירה נעימה שמתאימה לכל קבוצה.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- SIGNATURE EXPERIENCE -->
+<section>
+  <div class="wrap">
+    <div class="signature">
+      <div class="section-label" style="color:var(--gold-soft)">החוויה המרכזית</div>
+      <h2>טעימה עיוורת מודרכת</h2>
+      <p>בלי תוויות ובלי שמות — רק היין בכוס. רגע שבו אתם מגלים את הטעם האישי שלכם, לומדים לזהות מה אתם באמת אוהבים, ויוצאים עם ביטחון לבחור יין שמתאים לכם.</p>
+      <div class="quote">"להנות מיין זה כמו להנות ממוזיקה — לא צריך לדעת לקרוא תווים, צריך שיהיה טעים"</div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- CONCEPTS -->
+<section>
+  <div class="wrap">
+    <div class="section-label">קונספט הערב</div>
+    <h2>כל ערב נבנה סביב הטעם שלכם</h2>
+    <p class="intro">בוחרים יחד את אופי הערב — אפשר ללכת על אחד מהכיוונים האהובים, או לתפור משהו בדיוק בשבילכם.</p>
+    <div class="concepts">
+      <div class="card">
+        <div class="ic">🍷</div>
+        <h3>טעימה עיוורת</h3>
+        <p>טועמים בלי לדעת מה בכוס — ומגלים מה אתם באמת אוהבים. הקלאסיקה שלי.</p>
+      </div>
+      <div class="card">
+        <div class="ic">🇮🇱</div>
+        <h3>יין ישראלי</h3>
+        <p>סיבוב בין היינות הטובים שמיוצרים כאן, קרוב לבית — וכמה הפתעות בדרך.</p>
+      </div>
+      <div class="card">
+        <div class="ic">🌍</div>
+        <h3>מסע לאזור יין מסוים</h3>
+        <p>מתמקדים באזור יין אחד — צרפת, קליפורניה, דרום אפריקה או כל מקום שתבחרו — ומגלים מה מייחד אותו. מספיק מעמיק למביני יין, ופשוט מספיק לכל אחד.</p>
+      </div>
+      <div class="card">
+        <div class="ic">✨</div>
+        <h3>הערב שלכם</h3>
+        <p>לא ב�
