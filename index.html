@@ -2,345 +2,790 @@
 <html lang="he" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>זיו רון · טעימות יין פרטיות אצלכם בבית</title>
-<meta name="description" content="זיו רון — ערבי יין פרטיים מודרכים אצלכם בבית. חוויה אלגנטית, נגישה ומותאמת אישית. אזור תל אביב והמרכז.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>זיו רון · ערבי יין פרטיים בתל אביב והמרכז</title>
+<meta name="description" content="ערב יין מודרך אצלכם בסלון — טעימה עיוורת, ארבעה עד חמישה יינות וליווי אישי. ₪200–300 לאדם. תל אביב והמרכז.">
+<meta name="theme-color" content="#17090D">
+<link rel="canonical" href="https://ziv12008.github.io/Zivi-s-Tasting/">
+
+<meta property="og:title" content="זיו רון · ערבי יין פרטיים בתל אביב והמרכז">
+<meta property="og:description" content="טעימה עיוורת מודרכת אצלכם בבית. ארבעה עד חמישה יינות, כשלוש שעות, ואף אחד לא צריך להבין ביין.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="he_IL">
+<meta property="og:url" content="https://ziv12008.github.io/Zivi-s-Tasting/">
+<meta property="og:image" content="https://ziv12008.github.io/Zivi-s-Tasting/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@400;500;700;900&family=Assistant:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bellefair&family=Heebo:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='%236E1230'/%3E%3C/svg%3E">
+
 <style>
-  :root{
-    --wine:#4A1322;
-    --wine-deep:#360D18;
-    --gold:#C2A05A;
-    --gold-soft:#D9C28C;
-    --cream:#F6EFE3;
-    --cream-2:#EFE5D3;
-    --ink:#2B1A18;
-    --muted:#7A6A60;
-    --wa:#1FA855;
-  }
-  *{margin:0;padding:0;box-sizing:border-box}
-  html{scroll-behavior:smooth}
-  body{
-    font-family:'Assistant',sans-serif;
-    background:var(--cream);
-    color:var(--ink);
-    line-height:1.7;
-    overflow-x:hidden;
-    -webkit-font-smoothing:antialiased;
-    padding-bottom:72px; /* room for sticky mobile bar */
-  }
-  h1,h2,h3{font-family:'Frank Ruhl Libre',serif;font-weight:700;line-height:1.15;letter-spacing:-.01em}
-  .wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+/* ═══════════════════════════════════════════════════════
+   זיו רון · טעימות יין פרטיות
+   "Blind Tasting" — התווית יורדת, החושים נשארים
+   ═══════════════════════════════════════════════════════ */
+:root{
+  --night:#17090D;
+  --night-2:#221016;
+  --pour:#6E1230;
+  --pour-lit:#C4526E;
+  --linen:#E9E2D6;
+  --linen-2:#DED5C6;
+  --pencil:#8C7F73;
+  --pencil-d:#6B6058;
+  --wa:#1B7F45;
 
-  /* grain texture overlay */
-  body::before{
-    content:"";position:fixed;inset:0;pointer-events:none;z-index:9999;opacity:.04;
-    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  }
+  --disp:'Bellefair',Georgia,serif;
+  --ui:'Heebo',system-ui,-apple-system,sans-serif;
 
-  /* ===== HERO ===== */
-  .hero{
-    position:relative;
-    background:radial-gradient(120% 120% at 80% 0%,#5E1A2C 0%,var(--wine) 45%,var(--wine-deep) 100%);
-    color:var(--cream);
-    padding:64px 0 84px;
-    overflow:hidden;
-  }
-  .hero::after{
-    content:"";position:absolute;left:-15%;bottom:-30%;width:60%;height:120%;
-    background:radial-gradient(circle,rgba(194,160,90,.16),transparent 60%);
-    pointer-events:none;
-  }
-  .brandline{
-    display:flex;align-items:center;gap:12px;margin-bottom:30px;
-    opacity:0;transform:translateY(12px);animation:rise .7s .05s forwards;
-  }
-  .brandline .mono{
-    width:42px;height:42px;border-radius:50%;flex:none;
-    border:1px solid rgba(217,194,140,.55);
-    display:flex;align-items:center;justify-content:center;
-    font-family:'Frank Ruhl Libre',serif;font-weight:700;color:var(--gold-soft);font-size:1rem;
-  }
-  .brandline .name{font-family:'Frank Ruhl Libre',serif;font-weight:700;color:#fff;font-size:1.05rem;letter-spacing:.01em}
-  .brandline .role{color:var(--gold-soft);font-size:.82rem;letter-spacing:.04em}
-  .eyebrow{
-    display:inline-block;font-size:.82rem;letter-spacing:.22em;text-transform:uppercase;
-    color:var(--gold-soft);font-weight:600;margin-bottom:18px;
-    border:1px solid rgba(217,194,140,.4);padding:7px 16px;border-radius:999px;
-    opacity:0;transform:translateY(12px);animation:rise .7s .14s forwards;
-  }
-  .hero h1{
-    font-size:clamp(2.4rem,8vw,4.2rem);font-weight:900;color:#fff;margin-bottom:18px;
-    opacity:0;transform:translateY(16px);animation:rise .7s .24s forwards;
-  }
-  .hero h1 .accent{color:var(--gold-soft)}
-  .hero .sub{
-    font-size:clamp(1.05rem,4.2vw,1.32rem);color:rgba(246,239,227,.88);max-width:640px;
-    opacity:0;transform:translateY(16px);animation:rise .7s .34s forwards;
-  }
-  /* elegant hero panel (drop a real photo in later) */
-  .hero .photo{
-    margin:36px 0 32px;height:240px;border-radius:18px;position:relative;
-    background:linear-gradient(135deg,rgba(194,160,90,.22),rgba(54,13,24,.55));
-    border:1px solid rgba(217,194,140,.3);
-    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;
-    color:rgba(246,239,227,.85);overflow:hidden;
-    opacity:0;transform:translateY(16px);animation:rise .7s .44s forwards;
-  }
-  .hero .photo::before{
-    content:"";position:absolute;inset:0;
-    background:repeating-linear-gradient(45deg,rgba(255,255,255,.03) 0 14px,transparent 14px 28px);
-    pointer-events:none;
-  }
-  .hero .photo .glass{font-size:2.4rem;line-height:1}
-  .hero .photo .cap{font-size:.92rem;letter-spacing:.16em;text-transform:uppercase;color:var(--gold-soft)}
-  @keyframes rise{to{opacity:1;transform:translateY(0)}}
+  --rail:clamp(20px,5vw,48px);
+  --maxw:1080px;
+  --ease:cubic-bezier(.2,.6,.35,1);
+  --ease-in-out:cubic-bezier(.16,1,.3,1);
+  --dur-tap:120ms;
+  --dur-ui:200ms;
+  --dur-reveal:620ms;
 
-  /* ===== WHATSAPP CTA ===== */
-  .wa-btn{
-    display:inline-flex;align-items:center;gap:10px;
-    background:var(--wa);color:#fff;font-weight:700;font-size:1.05rem;
-    padding:15px 28px;border-radius:999px;text-decoration:none;
-    box-shadow:0 8px 24px rgba(31,168,85,.35);transition:transform .2s,box-shadow .2s;
-  }
-  .wa-btn:hover{transform:translateY(-2px);box-shadow:0 12px 30px rgba(31,168,85,.45)}
-  .wa-btn svg{width:22px;height:22px;fill:#fff}
-  .hero .wa-btn{opacity:0;transform:translateY(16px);animation:rise .7s .56s forwards}
+  --img-hero:url("https://images.unsplash.com/photo-1746182788163-45212f8dc935?w=1800&q=80&auto=format");
+  --img-vine:url("https://images.unsplash.com/photo-1543418219-44e30b057fea?w=1800&q=80&auto=format");
+  --img-home:url("https://images.unsplash.com/photo-1745433921722-26dd28b318d9?w=1400&q=80&auto=format");
+  --img-pour:url("https://images.unsplash.com/photo-1553361371-9b22f78e8b1d?w=1200&q=80&auto=format");
+  --img-grape:url("https://images.unsplash.com/photo-1474722883778-792e7990302f?w=1200&q=80&auto=format");
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+body{
+  font-family:var(--ui);font-weight:300;font-size:17px;
+  background:var(--night);color:var(--linen);
+  line-height:1.75;overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+img,svg{display:block;max-width:100%}
+a{color:inherit;text-decoration-thickness:1px;text-underline-offset:.25em}
+::selection{background:var(--pour-lit);color:var(--linen)}
 
-  /* ===== SECTIONS ===== */
-  section{padding:64px 0}
-  .section-label{
-    font-size:.78rem;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);
-    font-weight:700;margin-bottom:14px;
-  }
-  h2{font-size:clamp(1.8rem,6vw,2.6rem);color:var(--wine);margin-bottom:22px}
-  p.lead{font-size:1.12rem;color:var(--ink);max-width:680px}
-  .muted{color:var(--muted)}
+/* מספרים ולטינית בתוך עברית — בידי נקי */
+.n{unicode-bidi:isolate;direction:ltr}
 
-  .divider{height:1px;background:linear-gradient(90deg,transparent,var(--gold-soft),transparent);max-width:1080px;margin:0 auto}
+:focus-visible{
+  outline:2px solid var(--pour-lit);
+  outline-offset:3px;
+  border-radius:2px;
+}
+.paper :focus-visible{outline-color:var(--pour)}
 
-  /* who-for cards */
-  .cards{display:grid;grid-template-columns:1fr;gap:16px;margin-top:30px}
-  .card{
-    background:#fff;border:1px solid var(--cream-2);border-radius:16px;padding:26px;
-    box-shadow:0 4px 18px rgba(74,19,34,.05);
-  }
-  .card .ic{font-size:1.6rem;margin-bottom:10px}
-  .card h3{font-size:1.2rem;color:var(--wine);margin-bottom:6px}
-  .card p{color:var(--muted);font-size:.98rem}
+.skip{
+  position:absolute;inset-inline-start:-9999px;top:0;z-index:100;
+  background:var(--linen);color:var(--night);padding:12px 20px;
+}
+.skip:focus{inset-inline-start:0}
 
-  /* how it works */
-  .steps{counter-reset:s;margin-top:30px;display:grid;gap:20px}
-  .step{position:relative;background:#fff;border-radius:16px;padding:26px;border:1px solid var(--cream-2)}
-  .step::before{
-    counter-increment:s;content:counter(s);
-    position:absolute;top:-14px;inset-inline-start:20px;
-    width:38px;height:38px;border-radius:50%;
-    background:var(--wine);color:var(--gold-soft);
-    display:flex;align-items:center;justify-content:center;font-weight:800;font-family:'Frank Ruhl Libre',serif;
-  }
-  .step h3{font-size:1.15rem;color:var(--wine);margin:6px 0 6px}
-  .step p{color:var(--muted);font-size:.98rem}
+/* ── פריסה ── */
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 var(--rail)}
+section{padding:clamp(76px,11vw,124px) 0;position:relative}
+section[id]{scroll-margin-top:72px}
 
-  /* signature experience */
-  .signature{
-    background:var(--wine);color:var(--cream);border-radius:22px;padding:48px 30px;text-align:center;
-    margin-top:8px;position:relative;overflow:hidden;
-  }
-  .signature::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 70% 20%,rgba(194,160,90,.18),transparent 55%);pointer-events:none}
-  .signature h2{color:#fff;margin-bottom:16px}
-  .signature p{color:rgba(246,239,227,.88);max-width:600px;margin:0 auto;font-size:1.1rem}
-  .signature .quote{font-family:'Frank Ruhl Libre',serif;font-style:italic;font-size:1.3rem;color:var(--gold-soft);margin-top:26px}
+.paper{background:var(--linen);color:var(--night)}
+.paper h2{color:var(--pour)}
 
-  /* trust row */
-  .trust{display:grid;grid-template-columns:1fr;gap:16px;margin-top:30px}
-  .trust .t{
-    background:#fff;border:1px solid var(--cream-2);border-radius:16px;padding:24px;text-align:center;
-    box-shadow:0 4px 18px rgba(74,19,34,.05);
-  }
-  .trust .t .ic{font-size:1.5rem;margin-bottom:8px}
-  .trust .t h3{font-size:1.08rem;color:var(--wine);margin-bottom:4px}
-  .trust .t p{color:var(--muted);font-size:.94rem}
+h1,h2,h3,.disp{font-family:var(--disp);font-weight:400;line-height:1.06;letter-spacing:.005em}
+h2{font-size:clamp(2.3rem,6vw,3.9rem);margin-bottom:.5em}
+h3{font-size:1.42rem;line-height:1.25;margin-bottom:.45em}
+p{max-width:64ch}
+.lead{font-size:1.13rem;color:var(--pencil);max-width:56ch}
+.paper .lead{color:var(--pencil-d)}
 
-  /* pricing */
-  .plans{display:grid;grid-template-columns:1fr;gap:18px;margin-top:30px}
-  .plan{
-    background:#fff;border:1px solid var(--cream-2);border-radius:18px;padding:30px 26px;
-    box-shadow:0 4px 18px rgba(74,19,34,.05);position:relative;
-  }
-  .plan.featured{
-    background:linear-gradient(160deg,var(--wine),var(--wine-deep));color:var(--cream);
-    border-color:rgba(217,194,140,.4);
-  }
-  .plan .tag{
-    position:absolute;top:18px;inset-inline-end:18px;
-    font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;font-weight:700;
-    background:var(--gold);color:var(--wine-deep);padding:5px 12px;border-radius:999px;
-  }
-  .plan .pname{font-family:'Frank Ruhl Libre',serif;font-size:1.45rem;font-weight:700;color:var(--wine);margin-bottom:6px}
-  .plan.featured .pname{color:#fff}
-  .plan .price{font-family:'Frank Ruhl Libre',serif;font-size:2.4rem;font-weight:900;color:var(--ink);line-height:1}
-  .plan.featured .price{color:var(--gold-soft)}
-  .plan .price small{font-size:.95rem;font-weight:600;color:var(--muted)}
-  .plan.featured .price small{color:rgba(246,239,227,.75)}
-  .plan ul{list-style:none;margin:18px 0 0;display:grid;gap:10px}
-  .plan li{display:flex;align-items:flex-start;gap:10px;font-size:.98rem;color:var(--muted)}
-  .plan.featured li{color:rgba(246,239,227,.9)}
-  .plan li::before{content:"●";color:var(--gold);font-size:.7rem;line-height:1.6;flex:none}
-  .addon{
-    margin-top:18px;background:#fff;border:1px dashed var(--gold);border-radius:16px;
-    padding:20px 24px;display:flex;align-items:center;gap:14px;
-  }
-  .addon .ic{font-size:1.6rem;flex:none}
-  .addon h3{font-size:1.08rem;color:var(--wine);margin-bottom:2px}
-  .addon p{color:var(--muted);font-size:.94rem}
-  .price-note{margin-top:16px;font-size:.9rem;color:var(--muted);text-align:center}
+/* ── כפתורים ── */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:.6em;
+  min-height:54px;padding:0 30px;
+  font-family:var(--ui);font-size:1.02rem;font-weight:500;
+  border:0;border-radius:999px;cursor:pointer;
+  text-decoration:none;transition:transform .16s var(--ease),background .16s var(--ease);
+}
+.btn--wa{background:var(--wa);color:#F2FBF4}
+.btn--wa:hover{background:#229955}
+.btn--line{
+  background:transparent;color:var(--linen);
+  box-shadow:inset 0 0 0 1px rgba(233,226,214,.4);
+}
+.btn--line:hover{box-shadow:inset 0 0 0 1px var(--linen)}
+.paper .btn--line{color:var(--pour);box-shadow:inset 0 0 0 1px rgba(110,18,48,.4)}
+.paper .btn--line:hover{box-shadow:inset 0 0 0 1px var(--pour)}
+.btn:active{transform:translateY(1px)}
+.btn svg{width:20px;height:20px;flex:none}
 
-  /* concepts */
-  .intro{font-size:1.08rem;color:var(--ink);max-width:700px;margin-top:6px}
-  .concepts{display:grid;grid-template-columns:1fr;gap:16px;margin-top:30px}
+/* ═══ HERO — הכתם ═══ */
+.hero{
+  min-height:min(100svh,860px);
+  display:grid;align-items:center;
+  padding-top:96px;padding-bottom:64px;
+  position:relative;overflow:hidden;
+}
+.hero::before{
+  content:"";position:absolute;inset:0;z-index:0;
+  background:var(--img-hero) 30% center/cover no-repeat;
+  opacity:.5;
+}
+/* שכבת קריאוּת — הטקסט חייב לנצח את התמונה */
+.hero::after{
+  content:"";position:absolute;inset:0;z-index:0;
+  background:
+    linear-gradient(to left,rgba(23,9,13,.97) 12%,rgba(23,9,13,.78) 48%,rgba(23,9,13,.42) 100%),
+    linear-gradient(to top,var(--night) 2%,transparent 42%);
+}
+.glassrow{
+  position:absolute;z-index:0;inset-inline-start:0;bottom:-2%;
+  width:min(46%,520px);pointer-events:none;
+  opacity:.42;
+  -webkit-mask-image:linear-gradient(to right,#000 40%,transparent);
+          mask-image:linear-gradient(to right,#000 40%,transparent);
+}
+@media(max-width:760px){.glassrow{display:none}}
+.hero .wrap{position:relative;z-index:1}
+.hero h1{
+  font-size:clamp(3.4rem,13vw,7.4rem);
+  margin-bottom:.22em;max-width:11ch;
+}
+.hero h1 .l2{display:block;color:var(--pour-lit)}
+.hero .lead{font-size:clamp(1.08rem,2.4vw,1.28rem);color:var(--linen);opacity:.86;margin-bottom:2.2em}
+.hero-cta{display:flex;gap:14px;flex-wrap:wrap}
 
-  /* add-ons grid */
-  .addons{display:grid;grid-template-columns:1fr;gap:14px;margin-top:18px}
+/* עובדות הירו — שורה, לא כרטיס */
+.facts{
+  margin-top:3.4em;padding-top:1.5em;
+  border-top:1px solid rgba(233,226,214,.16);
+  display:flex;flex-wrap:wrap;gap:2.4em 3.2em;
+}
+.facts div{min-width:82px}
+.facts dt{font-size:.84rem;color:var(--pencil);margin-bottom:.15em}
+.facts dd{font-family:var(--disp);font-size:1.62rem;line-height:1}
 
-  /* dinner note */
-  .note-dinner{
-    margin-top:20px;background:var(--wine);color:var(--cream);border-radius:18px;
-    padding:26px;display:flex;align-items:flex-start;gap:14px;position:relative;overflow:hidden;
+/* ═══ מי אני ═══ */
+.about-grid{display:grid;gap:clamp(32px,5vw,64px);grid-template-columns:1fr}
+@media(min-width:860px){.about-grid{grid-template-columns:1fr 1fr;align-items:start}}
+.about-grid p+p{margin-top:1.1em}
+.portrait{
+  aspect-ratio:4/5;position:relative;overflow:hidden;
+  background:var(--img-pour) center/cover no-repeat;
+  border:1px solid rgba(23,9,13,.12);
+}
+.portrait figcaption{
+  position:absolute;inset-inline:0;bottom:0;
+  padding:14px 16px;font-size:.8rem;line-height:1.4;
+  color:var(--linen);background:linear-gradient(transparent,rgba(23,9,13,.9));
+}
+
+/* ═══ למי זה מתאים ═══ */
+.fits{display:grid;gap:0;margin-top:1em}
+.fit{
+  padding:1.7em 0;
+  border-top:1px solid rgba(233,226,214,.14);
+  display:grid;gap:.3em 2.4em;
+}
+@media(min-width:760px){.fit{grid-template-columns:15rem 1fr;align-items:baseline}}
+.fit:last-child{border-bottom:1px solid rgba(233,226,214,.14)}
+.fit p{color:var(--pencil);margin:0}
+
+/* ═══ פס הכרם — מנוחה לעין בין מקטעים ═══ */
+.band{
+  position:relative;min-height:clamp(240px,42vh,440px);
+  display:grid;place-items:center;text-align:center;
+  padding:clamp(56px,9vw,96px) 0;overflow:hidden;
+}
+.band::before{
+  content:"";position:absolute;inset:-10% 0;z-index:0;
+  background:var(--band-img) center/cover no-repeat;
+  opacity:.42;
+}
+.band::after{
+  content:"";position:absolute;inset:0;z-index:0;
+  background:linear-gradient(rgba(23,9,13,.72),rgba(23,9,13,.86));
+}
+.band .wrap{position:relative;z-index:1}
+.band p{
+  font-family:var(--disp);font-size:clamp(1.5rem,4vw,2.5rem);
+  line-height:1.25;max-width:24ch;margin-inline:auto;color:var(--linen);
+}
+.band--vine{--band-img:var(--img-vine)}
+.band--home{--band-img:var(--img-home)}
+
+/* פרלקסה עדינה — רק אם הדפדפן תומך ורק בלי reduced-motion */
+@media (prefers-reduced-motion:no-preference){
+  @supports (animation-timeline:view()){
+    .band::before{
+      animation:drift linear both;
+      animation-timeline:view();
+      animation-range:cover 0% cover 100%;
+    }
   }
-  .note-dinner::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 85% 15%,rgba(194,160,90,.16),transparent 55%);pointer-events:none}
-  .note-dinner .ic{font-size:1.8rem;flex:none}
-  .note-dinner h3{color:#fff;font-size:1.15rem;margin-bottom:5px}
-  .note-dinner p{color:rgba(246,239,227,.88);font-size:.97rem}
+}
+@keyframes drift{from{transform:translateY(-6%)}to{transform:translateY(6%)}}
 
-  /* final cta */
-  .final{
-    background:linear-gradient(160deg,var(--wine-deep),var(--wine));color:var(--cream);
-    text-align:center;border-radius:24px;padding:56px 28px;
+/* ═══ החוויה — ציטוט ═══ */
+.exp{background:var(--night-2);position:relative;overflow:hidden}
+.exp::before{
+  content:"";position:absolute;z-index:0;
+  inset-inline-end:-6%;top:50%;transform:translateY(-50%);
+  width:min(46%,470px);aspect-ratio:2/3;
+  background:var(--img-grape) center/cover no-repeat;
+  opacity:.3;
+  -webkit-mask-image:radial-gradient(ellipse at 60% 50%,#000 42%,transparent 76%);
+          mask-image:radial-gradient(ellipse at 60% 50%,#000 42%,transparent 76%);
+}
+.exp .wrap{position:relative;z-index:1}
+.quote{
+  font-family:var(--disp);
+  font-size:clamp(1.9rem,5.2vw,3.1rem);
+  line-height:1.2;color:var(--linen);
+  max-width:20ch;margin:1.2em 0 .5em;
+}
+.quote-by{color:var(--pencil);font-size:.95rem}
+
+/* ═══ איך זה עובד — כאן המספור לגיטימי ═══ */
+.steps{counter-reset:s;display:grid;gap:0;margin-top:1em}
+.step{
+  counter-increment:s;
+  display:grid;gap:.35em 1.6em;
+  grid-template-columns:2.6rem 1fr;
+  padding:1.6em 0;
+  border-top:1px solid rgba(23,9,13,.12);
+}
+.step:last-child{border-bottom:1px solid rgba(23,9,13,.12)}
+.step::before{
+  content:counter(s);
+  font-family:var(--disp);font-size:1.9rem;line-height:1;
+  color:var(--pour);opacity:.55;
+  grid-row:1/3;
+}
+.step p{color:var(--pencil-d);margin:0}
+
+/* ═══ קונספטים ═══ */
+.concepts{display:grid;gap:1px;background:rgba(233,226,214,.14);margin-top:1.4em}
+@media(min-width:720px){.concepts{grid-template-columns:1fr 1fr}}
+.concept{background:var(--night);padding:2.1em 1.9em}
+.concept p{color:var(--pencil);margin:0;font-size:.98rem}
+
+/* ═══ תמחור — טבלה טיפוגרפית ═══ */
+.tiers{margin-top:1.6em}
+.tier{
+  padding:2.2em 0;
+  border-top:1px solid rgba(23,9,13,.14);
+  display:grid;gap:.6em 2.5em;
+}
+@media(min-width:800px){
+  .tier{grid-template-columns:1fr auto;align-items:start}
+}
+.tier:last-of-type{border-bottom:1px solid rgba(23,9,13,.14)}
+.tier h3{margin-bottom:.1em}
+.tier .sub{color:var(--pencil-d);font-size:.97rem;margin-bottom:.9em}
+.tier ul{list-style:none;display:grid;gap:.32em}
+.tier li{position:relative;padding-inline-start:1.1em;font-size:.99rem;color:var(--night)}
+.tier li::before{
+  content:"";position:absolute;inset-inline-start:0;top:.62em;
+  width:5px;height:5px;border-radius:50%;background:var(--pour);
+}
+.price{
+  font-family:var(--disp);font-size:clamp(3rem,8vw,4.4rem);
+  line-height:.9;color:var(--pour);white-space:nowrap;
+}
+.price small{display:block;font-family:var(--ui);font-size:.88rem;color:var(--pencil-d);margin-top:.7em;line-height:1.5}
+.tier-cta{margin-top:1.2em}
+.note{margin-top:2.2em;color:var(--pencil-d);font-size:.97rem;max-width:60ch}
+
+.addons{margin-top:2.6em;display:grid;gap:1.4em}
+@media(min-width:720px){.addons{grid-template-columns:1fr 1fr 1fr}}
+.addon{border-top:2px solid var(--pour);padding-top:.9em}
+.addon strong{display:block;font-weight:500;margin-bottom:.15em}
+.addon span{color:var(--pencil-d);font-size:.94rem}
+
+/* ═══ הכשרה ═══ */
+.cert-grid{display:grid;gap:clamp(28px,5vw,56px)}
+@media(min-width:860px){.cert-grid{grid-template-columns:1fr 1.25fr;align-items:center}}
+.certframe{
+  aspect-ratio:1/1.3;
+  border:1px solid rgba(233,226,214,.22);
+  display:grid;place-items:center;text-align:center;padding:28px;
+}
+.certframe .disp{font-size:2.6rem;color:var(--pour-lit);margin-bottom:.2em}
+.certframe span{color:var(--pencil);font-size:.9rem;display:block}
+.cert-list{list-style:none;display:grid;gap:1.1em;margin-top:1.6em}
+.cert-list li{padding-inline-start:1.3em;position:relative;color:var(--pencil)}
+.cert-list li::before{
+  content:"";position:absolute;inset-inline-start:0;top:.66em;
+  width:7px;height:1px;background:var(--pour-lit);
+}
+.cert-list strong{color:var(--linen);font-weight:500}
+
+/* ═══ שאלות ═══ */
+.faq{margin-top:1.4em;border-top:1px solid rgba(23,9,13,.14)}
+.faq details{border-bottom:1px solid rgba(23,9,13,.14)}
+.faq summary{
+  padding:1.25em 2.2em 1.25em 0;cursor:pointer;list-style:none;
+  font-size:1.1rem;font-weight:400;position:relative;
+}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{
+  content:"";position:absolute;inset-inline-end:.2em;top:1.85em;
+  width:9px;height:9px;border-inline-start:1px solid var(--pour);
+  border-block-end:1px solid var(--pour);
+  transform:rotate(-45deg);transition:transform .2s var(--ease);
+}
+.faq details[open] summary::after{transform:rotate(135deg)}
+.faq p{padding:0 0 1.5em;color:var(--pencil-d);max-width:66ch}
+
+/* ═══ סיום ═══ */
+.final{text-align:center}
+.final h2{max-width:14ch;margin-inline:auto}
+.final .lead{margin:0 auto 2.2em}
+.final-meta{margin-top:2.4em;color:var(--pencil);font-size:.95rem}
+
+footer{background:var(--night-2);padding:56px 0 120px;font-size:.93rem;color:var(--pencil)}
+@media(min-width:720px){footer{padding-bottom:56px}}
+.foot-top{display:flex;flex-wrap:wrap;gap:1.4em 2.4em;justify-content:space-between;align-items:baseline}
+footer nav{display:flex;gap:.4em 1.2em;flex-wrap:wrap;margin-inline-start:-.6em}
+footer nav a{display:inline-flex;align-items:center;min-height:44px;padding:0 .6em}
+.final-meta a{display:inline-flex;align-items:center;min-height:44px;padding:0 .3em}
+footer a:hover{color:var(--linen)}
+.legal{margin-top:2.4em;padding-top:1.6em;border-top:1px solid rgba(233,226,214,.1);font-size:.86rem;opacity:.75}
+
+/* ═══ דוק מובייל ═══ */
+.dock{
+  position:fixed;inset-inline:0;bottom:0;z-index:60;
+  background:rgba(23,9,13,.94);
+  backdrop-filter:blur(12px);
+  border-top:1px solid rgba(233,226,214,.14);
+  padding:10px var(--rail) calc(10px + env(safe-area-inset-bottom));
+  display:flex;gap:12px;align-items:center;justify-content:space-between;
+}
+.dock span{font-size:.9rem;color:var(--pencil);line-height:1.35}
+.dock .btn{min-height:46px;padding:0 20px;font-size:.96rem}
+@media(min-width:720px){.dock{display:none}}
+
+/* ═══ תנועה ═══
+   הרגע המרכזי: הירו. הגילויים בגלילה כמעט בלתי-נראים בכוונה.
+   הכל מותנה ב-prefers-reduced-motion. */
+
+/* גילוי בגלילה — CSS מודרני, בלי JS */
+@media (prefers-reduced-motion:no-preference){
+  @supports (animation-timeline:view()){
+    .reveal{
+      animation:reveal linear both;
+      animation-timeline:view();
+      animation-range:entry 12% cover 38%;
+    }
   }
-  .final h2{color:#fff;margin-bottom:14px}
-  .final p{color:rgba(246,239,227,.88);max-width:540px;margin:0 auto 28px}
+}
+@keyframes reveal{
+  from{opacity:0;transform:translateY(12px)}
+  to{opacity:1;transform:none}
+}
 
-  footer{padding:40px 0 22px;text-align:center;color:var(--muted);font-size:.88rem}
-  footer .fname{font-family:'Frank Ruhl Libre',serif;color:var(--wine);font-size:1.15rem;font-weight:700;margin-bottom:6px}
-  footer a{color:var(--wine);text-decoration:none;font-weight:600}
+/* נפילת-חסד ל-Firefox — המחלקה נוספת ע"י JS בלבד,
+   כך שבלי JS התוכן פשוט גלוי (אף פעם לא opacity:0 בבסיס) */
+.io .reveal{
+  opacity:0;transform:translateY(12px);
+  transition:opacity var(--dur-reveal) var(--ease-in-out),
+             transform var(--dur-reveal) var(--ease-in-out);
+}
+.io .reveal.in{opacity:1;transform:none}
 
-  /* sticky mobile bar */
-  .sticky{
-    position:fixed;inset-inline:0;bottom:0;z-index:100;
-    background:rgba(54,13,24,.96);backdrop-filter:blur(8px);
-    padding:12px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px;
-    border-top:1px solid rgba(217,194,140,.25);
+/* המסלול מתמלא כמו יין בכוס — רגע החתימה */
+@media (prefers-reduced-motion:no-preference){
+  @supports (animation-timeline:view()){
+    .tier{position:relative;isolation:isolate}
+    .tier::after{
+      content:"";position:absolute;inset-inline:calc(var(--rail) * -1);top:0;bottom:0;
+      pointer-events:none;z-index:-1;
+      background:linear-gradient(to top,rgba(110,18,48,.06),transparent 68%);
+      animation:fill linear both;
+      animation-timeline:view();
+      animation-range:entry 18% cover 62%;
+    }
   }
-  .sticky .label{color:var(--cream);font-size:.9rem;font-weight:600}
-  .sticky .wa-btn{padding:11px 20px;font-size:.95rem}
+}
+@keyframes fill{from{clip-path:inset(100% 0 0 0)}to{clip-path:inset(0 0 0 0)}}
 
-  @media(min-width:760px){
-    .cards{grid-template-columns:repeat(3,1fr)}
-    .trust{grid-template-columns:repeat(3,1fr)}
-    .steps{grid-template-columns:repeat(2,1fr)}
-    .concepts{grid-template-columns:repeat(2,1fr)}
-    .addons{grid-template-columns:1fr 1fr}
-    body{padding-bottom:0}
-    .sticky{display:none}
+/* קו הזהב מתחת לכותרות מקטע — נמתח עם הגלילה */
+@media (prefers-reduced-motion:no-preference){
+  @supports (animation-timeline:view()){
+    h2::after{
+      content:"";display:block;height:1px;margin-top:.42em;
+      background:currentColor;opacity:.28;
+      animation:stretch linear both;
+      animation-timeline:view();
+      animation-range:entry 20% cover 45%;
+    }
   }
+}
+@keyframes stretch{from{width:0}to{width:clamp(90px,18vw,190px)}}
+
+/* ═══ רצף טעינת הירו — הרגע האחד ═══ */
+@media (prefers-reduced-motion:no-preference){
+  .hero h1,.hero .lead,.hero-cta,.facts{
+    animation:rise .9s var(--ease) both;
+  }
+  .hero .lead{animation-delay:.09s}
+  .hero-cta{animation-delay:.17s}
+  .facts{animation-delay:.25s}
+  .hero::before{animation:bleed 1.8s var(--ease-in-out) both}
+  .glassrow{animation:bleed 2s var(--ease-in-out) .2s both}
+}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes bleed{
+  from{opacity:0;transform:scale(1.07)}
+  to{opacity:.55;transform:none}
+}
+
+/* כיבוי גורף — חגורה ושלייקס */
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{
+    animation-duration:.01ms!important;animation-iteration-count:1!important;
+    transition-duration:.01ms!important;scroll-behavior:auto!important;
+  }
+}
 </style>
 </head>
 <body>
+<a class="skip" href="#main">דילוג לתוכן</a>
 
-<!-- HERO -->
+<main id="main">
+
+<!-- ═══ הירו ═══ -->
 <header class="hero">
+  <img class="glassrow" alt=""
+       src="https://images.unsplash.com/photo-1711226135550-3776dc14db76?w=1100&q=75&auto=format">
   <div class="wrap">
-    <div class="brandline">
-      <span class="mono">ז״ר</span>
-      <div>
-        <div class="name">זיו רון</div>
-        <div class="role">מנחה טעימות יין · אזור המרכז</div>
-      </div>
-    </div>
-    <span class="eyebrow">טעימות יין פרטיות · אצלכם בבית</span>
-    <h1>היין הכי טוב בערב<br><span class="accent">הוא זה שתזכרו</span></h1>
-    <p class="sub">חוויית טעימה מודרכת אצלכם בבית — אלגנטית, נגישה ומותאמת אישית. יינות נבחרים, ידע אמיתי, וערב שיישאר אתכם הרבה אחרי הכוס האחרונה.</p>
+    <h1>ערב יין<span class="l2">שנשאר איתכם</span></h1>
+    <p class="lead">טעימה מודרכת אצלכם בבית. ארבעה עד חמישה יינות, טעימה עיוורת אחת, ואף אחד לא צריך להבין ביין כדי ליהנות.</p>
 
-    <!-- Drop a real photo here later: replace this whole .photo block with <img src="your-photo.jpg" class="photo" alt="זיו רון"> -->
-    <div class="photo">
-      <span class="glass">🍷</span>
-      <span class="cap">זיו רון · מנחה טעימות</span>
+    <div class="hero-cta">
+      <a class="btn btn--wa" href="https://wa.me/972585250201?text=%D7%94%D7%99%D7%99%20%D7%96%D7%99%D7%95%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A4%D7%A8%D7%98%D7%99%D7%9D%20%D7%A2%D7%9C%20%D7%A2%D7%A8%D7%91%20%D7%99%D7%99%D7%9F">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.2-1.7-.9-2-1-.3-.1-.5-.1-.7.2s-.7 1-.9 1.2c-.2.2-.3.2-.6.1-.3-.2-1.2-.5-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6l.5-.5c.1-.2.2-.3.3-.5 0-.2 0-.4-.1-.5 0-.2-.7-1.6-.9-2.2-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.2.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.7-.7 2-1.4.2-.7.2-1.2.2-1.4-.1-.1-.3-.2-.5-.3z"/><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2zm0 18.2c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-3.1.8.8-3-.2-.3a8.2 8.2 0 1 1 7.2 3.9z"/></svg>
+        לתאם ערב בוואטסאפ
+      </a>
+      <a class="btn btn--line" href="#experience">מה קורה בערב כזה</a>
     </div>
 
-    <a class="wa-btn" href="https://wa.me/972585250201?text=%D7%94%D7%99%D7%99%20%D7%96%D7%99%D7%95%2C%20%D7%A8%D7%90%D7%99%D7%AA%D7%99%20%D7%90%D7%AA%20%D7%94%D7%93%D7%A3%20%D7%A9%D7%9C%20%D7%98%D7%A2%D7%99%D7%9E%D7%95%D7%AA%20%D7%94%D7%99%D7%99%D7%9F%20%D7%94%D7%A4%D7%A8%D7%98%D7%99%D7%95%D7%AA%20%E2%80%94%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A4%D7%A8%D7%98%D7%99%D7%9D" target="_blank" rel="noopener">
-      <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15l-1.3 4.7 4.8-1.3A10 10 0 1 0 12 2zm5.8 14.2c-.2.7-1.4 1.3-2 1.4-.5.1-1.2.1-1.9-.1-1.6-.5-3.8-1.7-5.5-3.9-.7-.9-1.3-1.9-1.3-2.9 0-1 .5-1.5.7-1.7.2-.2.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.7 1.7c.1.2 0 .4-.1.5l-.4.5c-.1.1-.2.3-.1.5.2.5.7 1.2 1.3 1.7.7.6 1.3.8 1.6.9.2.1.4 0 .5-.1l.6-.7c.1-.2.3-.2.5-.1l1.6.8c.2.1.4.2.4.3.1.2.1.5 0 .8z"/></svg>
-      דברו איתי בוואטסאפ
-    </a>
+    <dl class="facts">
+      <div><dt>יינות</dt><dd class="n">4–5</dd></div>
+      <div><dt>משך</dt><dd>כשלוש שעות</dd></div>
+      <div><dt>מיקום</dt><dd>הבית שלכם</dd></div>
+      <div><dt>לאדם</dt><dd class="n">₪200–300</dd></div>
+    </dl>
   </div>
 </header>
 
-<!-- WHO IT'S FOR -->
+<!-- ═══ מי אני ═══ -->
+<section class="paper" id="about">
+  <div class="wrap">
+    <h2>אני מנחה טעימות יין ביום־יום</h2>
+    <div class="about-grid">
+      <div>
+        <p>אני עובד ביקב ומנחה שם טעימות באופן קבוע. אחרי מספיק ערבים כאלה גיליתי דבר אחד: הרגע הכי טוב הוא לא כשמישהו לומד מונח חדש, אלא כשמישהו טועם יין בעיניים עצומות, אומר "זה מה שאני אוהב", ומופתע מהתשובה.</p>
+        <p>את הערב הפרטי בניתי סביב הרגע הזה. בלי הרצאה, בלי מבחן, ובלי אווירה של "מי יודע יותר". מגיע אליכם הביתה עם היינות, עם גלגל ארומות מודפס, עם דף טעימה אישי לכל אורח — ופשוט טועמים ומדברים.</p>
+        <p>אני לא מוכר יין ולא מייצג יקב מסוים בערבים האלה. הבחירה של היינות היא שלי, לפי מה שמתאים לקבוצה ולקונספט שבחרתם.</p>
+      </div>
+      <figure class="portrait reveal">
+        <figcaption>תמונת placeholder — להחליף בתמונה אמיתית של זיו מנחה ערב</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ למי זה מתאים ═══ -->
 <section>
   <div class="wrap">
-    <div class="section-label">למי זה מתאים</div>
-    <h2>ערב מיוחד — בלי לצאת מהבית</h2>
-    <div class="cards">
-      <div class="card">
-        <div class="ic">🥂</div>
+    <h2>ערב מיוחד, בלי לצאת מהבית</h2>
+    <div class="fits">
+      <div class="fit reveal">
         <h3>חגיגות פרטיות</h3>
-        <p>יום הולדת, ערב זוגי או מפגש חברים — חוויה שמרוממת את הערב מעל "עוד ארוחה בחוץ".</p>
+        <p>יום הולדת, ערב זוגי או מפגש חברים. משהו שמרים את הערב מעל "עוד ארוחה בחוץ" — ובלי להזמין מקום חודש מראש.</p>
       </div>
-      <div class="card">
-        <div class="ic">🍷</div>
-        <h3>אוהבי יין וסקרנים</h3>
-        <p>תמיד רציתם להבין יין לעומק ובנוחות — כאן תגלו עד כמה זה נגיש ומהנה.</p>
+      <div class="fit reveal">
+        <h3>סקרנים ואוהבי יין</h3>
+        <p>תמיד רציתם להבין יין לעומק, אבל לא בא לכם על קורס. פה תגלו כמה זה בעצם נגיש — ותצאו עם ביטחון לבחור בקבוק.</p>
       </div>
-      <div class="card">
-        <div class="ic">🤝</div>
+      <div class="fit reveal">
         <h3>ערבי צוות אינטימיים</h3>
-        <p>גיבוש קטן ואיכותי, עם תוכן אמיתי ואווירה נעימה שמתאימה לכל קבוצה.</p>
+        <p>גיבוש קטן ואיכותי עם תוכן אמיתי. עובד יפה גם כשחצי מהצוות לא שותה יין בדרך כלל.</p>
+      </div>
+      <div class="fit reveal">
+        <h3>ערב בבית, בלי טרחה</h3>
+        <p>בלי חניה, בלי מלצרים, בלי לצאת. אתם על הספה, אני מביא את כל השאר.</p>
       </div>
     </div>
   </div>
 </section>
 
-<div class="divider"></div>
+<!-- ═══ פס כרם ═══ -->
+<section class="band band--vine" aria-hidden="true">
+  <div class="wrap"><p class="reveal">כל בקבוק מתחיל בכרם. הערב מתחיל בכוס הראשונה.</p></div>
+</section>
 
-<!-- SIGNATURE EXPERIENCE -->
-<section>
+<!-- ═══ החוויה ═══ -->
+<section class="exp" id="experience">
   <div class="wrap">
-    <div class="signature">
-      <div class="section-label" style="color:var(--gold-soft)">החוויה המרכזית</div>
-      <h2>טעימה עיוורת מודרכת</h2>
-      <p>בלי תוויות ובלי שמות — רק היין בכוס. רגע שבו אתם מגלים את הטעם האישי שלכם, לומדים לזהות מה אתם באמת אוהבים, ויוצאים עם ביטחון לבחור יין שמתאים לכם.</p>
-      <div class="quote">"להנות מיין זה כמו להנות ממוזיקה — לא צריך לדעת לקרוא תווים, צריך שיהיה טעים"</div>
+    <h2>טעימה עיוורת מודרכת</h2>
+    <p class="lead">בלי תוויות, בלי שמות, בלי מחירים — רק היין בכוס. אנחנו עוברים יחד על מה שאתם מריחים וטועמים, ואתם מגלים בזמן אמת מה הטעם האישי שלכם. זה הרגע שבו אנשים מבינים שהם כן יודעים משהו על יין.</p>
+    <p class="quote reveal">להנות מיין זה כמו להנות ממוזיקה — לא צריך לדעת לקרוא תווים, צריך שיהיה טעים.</p>
+    <p class="quote-by">זיו רון</p>
+    <p class="lead" style="margin-top:2.4em">לכל אורח יש דף טעימה משלו לדרג בו כל יין, וגלגל ארומות מודפס שעוזר לשים מילה על מה שהאף קלט. בסוף הערב יש לכם מפה קטנה של מה עובד לכם.</p>
+  </div>
+</section>
+
+<!-- ═══ איך זה עובד — רצף אמיתי, לכן ממוספר ═══ -->
+<section class="paper" id="how">
+  <div class="wrap">
+    <h2>ארבעה צעדים ואתם בערב</h2>
+    <div class="steps">
+      <div class="step reveal">
+        <h3>הודעה בוואטסאפ</h3>
+        <p>כותבים לי כמה אתם, מתי בערך, ומה האירוע. אני חוזר עם זמינות ועם המלצה על קונספט שיתאים.</p>
+      </div>
+      <div class="step reveal">
+        <h3>בוחרים קונספט ומסלול</h3>
+        <p>מחליטים יחד על אופי הערב — עיוורת, ישראלי, אזור מסוים או משהו תפור. ומסלול: קלאסית או פרימיום.</p>
+      </div>
+      <div class="step reveal">
+        <h3>אני מגיע עם הכול</h3>
+        <p>יינות, כלים, גלגל ארומות, דפי טעימה, פולי קפה לניקוי האף ומים ניטרליים. אתם צריכים כוסות ושולחן.</p>
+      </div>
+      <div class="step reveal">
+        <h3>שלוש שעות של ערב</h3>
+        <p>טועמים, מדברים, צוחקים, מנחשים בטעימה העיוורת. אני מוביל אבל הקצב הוא שלכם.</p>
+      </div>
     </div>
   </div>
 </section>
 
-<div class="divider"></div>
-
-<!-- CONCEPTS -->
+<!-- ═══ קונספטים ═══ -->
 <section>
   <div class="wrap">
-    <div class="section-label">קונספט הערב</div>
     <h2>כל ערב נבנה סביב הטעם שלכם</h2>
-    <p class="intro">בוחרים יחד את אופי הערב — אפשר ללכת על אחד מהכיוונים האהובים, או לתפור משהו בדיוק בשבילכם.</p>
+    <p class="lead">בוחרים יחד את אופי הערב — אחד מהכיוונים האהובים, או משהו תפור בדיוק בשבילכם.</p>
     <div class="concepts">
-      <div class="card">
-        <div class="ic">🍷</div>
+      <div class="concept reveal">
         <h3>טעימה עיוורת</h3>
-        <p>טועמים בלי לדעת מה בכוס — ומגלים מה אתם באמת אוהבים. הקלאסיקה שלי.</p>
+        <p>טועמים בלי לדעת מה בכוס ומגלים מה אתם באמת אוהבים — לא מה שאמרו לכם שכדאי לאהוב. הקלאסיקה שלי.</p>
       </div>
-      <div class="card">
-        <div class="ic">🇮🇱</div>
+      <div class="concept reveal">
         <h3>יין ישראלי</h3>
-        <p>סיבוב בין היינות הטובים שמיוצרים כאן, קרוב לבית — וכמה הפתעות בדרך.</p>
+        <p>סיבוב בין היינות הטובים שמיוצרים כאן, קרוב לבית. יש בדרך יותר הפתעות ממה שנדמה לרוב האנשים.</p>
       </div>
-      <div class="card">
-        <div class="ic">🌍</div>
-        <h3>מסע לאזור יין מסוים</h3>
-        <p>מתמקדים באזור יין אחד — צרפת, קליפורניה, דרום אפריקה או כל מקום שתבחרו — ומגלים מה מייחד אותו. מספיק מעמיק למביני יין, ופשוט מספיק לכל אחד.</p>
+      <div class="concept reveal">
+        <h3>מסע לאזור יין</h3>
+        <p>מתמקדים באזור אחד — צרפת, קליפורניה, דרום אפריקה או כל מקום שתבחרו — ומבינים מה מייחד אותו. מעמיק מספיק למביני יין, פשוט מספיק לכל אחד.</p>
       </div>
-      <div class="card">
-        <div class="ic">✨</div>
+      <div class="concept reveal">
         <h3>הערב שלכם</h3>
-        <p>לא ב�
+        <p>לא בטוחים? מספרים לי מה האירוע, מי האנשים ומה אתם אוהבים — ואני בונה ערב שמתאים בדיוק לזה.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ פס בית ═══ -->
+<section class="band band--home" aria-hidden="true">
+  <div class="wrap"><p class="reveal">בלי חניה, בלי מלצרים. הסלון שלכם, הקצב שלכם.</p></div>
+</section>
+
+<!-- ═══ מסלולים ═══ -->
+<section class="paper" id="pricing">
+  <div class="wrap">
+    <h2>שני מסלולים, אותו ליווי</h2>
+    <p class="lead">ההבדל הוא ברמת היינות, לא בכמות תשומת הלב. בשני המסלולים אתם מקבלים ערב מלא, טעימה עיוורת ודף טעימה אישי.</p>
+
+    <div class="tiers">
+      <div class="tier reveal">
+        <div>
+          <h3>קלאסית</h3>
+          <p class="sub">הכניסה המושלמת לעולם היין</p>
+          <ul>
+            <li><span class="n">4–5</span> יינות נבחרים</li>
+            <li>טעימה מודרכת מלאה, כשלוש שעות</li>
+            <li>טעימה עיוורת</li>
+            <li>גלגל ארומות ודף טעימה לכל אורח</li>
+          </ul>
+          <div class="tier-cta">
+            <a class="btn btn--line" href="https://wa.me/972585250201?text=%D7%94%D7%99%D7%99%20%D7%96%D7%99%D7%95%2C%20%D7%9E%D7%A2%D7%A0%D7%99%D7%99%D7%9F%20%D7%90%D7%95%D7%AA%D7%99%20%D7%A2%D7%A8%D7%91%20%D7%99%D7%99%D7%9F%20%D7%91%D7%9E%D7%A1%D7%9C%D7%95%D7%9C%20%D7%94%D7%A7%D7%9C%D7%90%D7%A1%D7%99%20%E2%80%94%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A4%D7%A8%D7%98%D7%99%D7%9D%20%D7%95%D7%9C%D7%91%D7%93%D7%99%D7%A7%D7%AA%20%D7%AA%D7%90%D7%A8%D7%99%D7%9A">לבדוק תאריך למסלול קלאסית</a>
+          </div>
+        </div>
+        <p class="price"><span class="n">₪200</span><small>לאדם · ממוצע</small></p>
+      </div>
+
+      <div class="tier reveal">
+        <div>
+          <h3>פרימיום</h3>
+          <p class="sub">כשרוצים שהיינות יהיו הכוכבים</p>
+          <ul>
+            <li><span class="n">4–5</span> יינות מהשורה הראשונה</li>
+            <li>אותו ליווי מלא ואותו מבנה ערב</li>
+            <li>טעימה עיוורת ברמה מאתגרת יותר</li>
+            <li>גלגל ארומות ודף טעימה לכל אורח</li>
+          </ul>
+          <div class="tier-cta">
+            <a class="btn btn--line" href="https://wa.me/972585250201?text=%D7%94%D7%99%D7%99%20%D7%96%D7%99%D7%95%2C%20%D7%9E%D7%A2%D7%A0%D7%99%D7%99%D7%9F%20%D7%90%D7%95%D7%AA%D7%99%20%D7%A2%D7%A8%D7%91%20%D7%99%D7%99%D7%9F%20%D7%91%D7%9E%D7%A1%D7%9C%D7%95%D7%9C%20%D7%94%D7%A4%D7%A8%D7%99%D7%9E%D7%99%D7%95%D7%9D%20%E2%80%94%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A4%D7%A8%D7%98%D7%99%D7%9D%20%D7%95%D7%9C%D7%91%D7%93%D7%99%D7%A7%D7%AA%20%D7%AA%D7%90%D7%A8%D7%99%D7%9A">לבדוק תאריך למסלול פרימיום</a>
+          </div>
+        </div>
+        <p class="price"><span class="n">₪300</span><small>לאדם · ממוצע</small></p>
+      </div>
+    </div>
+
+    <p class="note">המחיר הסופי נקבע לפי מספר האורחים והיינות שנבחרו יחד. אשמח לתת הצעה מדויקת בוואטסאפ.</p>
+
+    <div class="addons">
+      <div class="addon reveal"><strong>יין קינוח</strong><span>סיום מתוק לערב. תוספת בתשלום.</span></div>
+      <div class="addon reveal"><strong>לוח גבינות</strong><span>גבינות שנבחרו להתאים ליינות של הערב. תוספת בתשלום.</span></div>
+      <div class="addon reveal"><strong>מתכננים גם ארוחה?</strong><span>ספרו לי מראש מה מתוכנן להגיש, ואתאים את סדר היינות לאוכל.</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ הכשרה ═══ -->
+<section id="cert">
+  <div class="wrap">
+    <div class="cert-grid">
+      <!-- כשתסיים WSET: החלף את תוכן ה-div הזה ב:
+           <img src="wset-certificate.jpg" alt="תעודת WSET של זיו רון"> -->
+      <div class="certframe reveal" id="cert-frame">
+        <div>
+          <p class="disp">WSET</p>
+          <span>Wine &amp; Spirit Education Trust</span>
+          <span style="margin-top:1.4em">בלימודים · התעודה תוצג כאן</span>
+        </div>
+      </div>
+      <div>
+        <h2>ידע אמיתי, לא רק סיפורים טובים</h2>
+        <p class="lead">אני מנחה טעימות ביקב פעיל, וזה המקום שבו נבנה הניסיון המעשי — מאות אנשים, כל שבוע, עם רמות ידע שונות לגמרי. במקביל אני בתהליך לימודי WSET, ההסמכה הבינלאומית המקובלת בעולם היין.</p>
+        <ul class="cert-list">
+          <li><strong>ניסיון מעשי</strong> — הנחיית טעימות שוטפת ביקב, לא רק בערבים פרטיים.</li>
+          <li><strong>שיטה מובנית</strong> — גלגל ארומות, דף טעימה לכל אורח, וטעימה עיוורת מובנית.</li>
+          <li><strong>WSET בתהליך</strong> — התעודה הרשמית תוצג בדף הזה עם סיום הלימודים.</li>
+          <li><strong>בלי אינטרס מסחרי</strong> — אני לא מוכר לכם יין ולא מייצג יקב בערב.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ שאלות ═══ -->
+<section class="paper" id="faq">
+  <div class="wrap">
+    <h2>מה שכולם שואלים אותי</h2>
+    <div class="faq">
+      <details>
+        <summary>כמה אנשים צריך בשביל ערב?</summary>
+        <p>הכי טוב בין <span class="n">4</span> ל־<span class="n">12</span> אורחים — מספיק אנשים בשביל דיון מעניין, ומספיק אינטימי כדי שכולם יטעמו ברצינות. גם ערב זוגי עובד יפה, וגם קבוצה גדולה יותר — פשוט נדבר על זה מראש.</p>
+      </details>
+      <details>
+        <summary>מה אנחנו צריכים להכין בבית?</summary>
+        <p>שולחן שכולם יושבים סביבו וכוסות יין. את כל השאר אני מביא: היינות, הפותחן, גלגל הארומות, דפי הטעימה, פולי קפה לניקוי האף ומים ניטרליים לניקוי החך. אם חסרות כוסות — תגידו לי מראש ונסדר.</p>
+      </details>
+      <details>
+        <summary>אנחנו לא מבינים כלום ביין. זה מתאים לנו?</summary>
+        <p>זו בדיוק הקבוצה האהובה עליי. הערב בנוי כך שאף אחד לא צריך ידע מוקדם, ואין שאלות שמביכות. דווקא בטעימה עיוורת, מי שלא "יודע" לרוב מנחש הכי טוב — כי הוא מקשיב לחיך במקום לתווית.</p>
+      </details>
+      <details>
+        <summary>כמה זמן מראש צריך לתאם?</summary>
+        <p>שבוע-שבועיים מראש זה נוח, בעיקר בסופי שבוע. לפעמים יש חלונות קרובים יותר — שווה לשאול גם לתאריך קרוב.</p>
+      </details>
+      <details>
+        <summary>אפשר להתאים את היינות לארוחה?</summary>
+        <p>בהחלט, וזה משדרג את הערב. ספרו לי מראש מה מתוכנן להגיש ואבנה את סדר היינות סביב האוכל.</p>
+      </details>
+      <details>
+        <summary>לאיפה אתה מגיע?</summary>
+        <p>תל אביב והמרכז. מחוץ לאזור — אפשר לבדוק, פשוט תכתבו לי איפה אתם.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ סיום ═══ -->
+<section class="final">
+  <div class="wrap">
+    <h2>נשאר רק לבחור תאריך</h2>
+    <p class="lead">כותבים לי בוואטסאפ כמה אתם ומתי בערך, ואני חוזר עם זמינות והצעה לקונספט. בלי טפסים ובלי התחייבות.</p>
+    <a class="btn btn--wa" href="https://wa.me/972585250201?text=%D7%94%D7%99%D7%99%20%D7%96%D7%99%D7%95%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%91%D7%93%D7%95%D7%A7%20%D7%96%D7%9E%D7%99%D7%A0%D7%95%D7%AA%20%D7%9C%D7%AA%D7%90%D7%A8%D7%99%D7%9A%20%D7%9E%D7%A1%D7%95%D7%99%D7%9D%20%D7%9C%D7%A2%D7%A8%D7%91%20%D7%99%D7%99%D7%9F">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.2-1.7-.9-2-1-.3-.1-.5-.1-.7.2s-.7 1-.9 1.2c-.2.2-.3.2-.6.1-.3-.2-1.2-.5-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6l.5-.5c.1-.2.2-.3.3-.5 0-.2 0-.4-.1-.5 0-.2-.7-1.6-.9-2.2-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.2.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.7-.7 2-1.4.2-.7.2-1.2.2-1.4-.1-.1-.3-.2-.5-.3z"/><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2zm0 18.2c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-3.1.8.8-3-.2-.3a8.2 8.2 0 1 1 7.2 3.9z"/></svg>
+      לבדוק זמינות לתאריך
+    </a>
+    <p class="final-meta"><a href="tel:+972585250201" class="n">058-525-0201</a> · תל אביב והמרכז</p>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-top">
+      <div>
+        <p style="font-family:var(--disp);font-size:1.5rem;color:var(--linen);line-height:1.2">זיו רון</p>
+        <p>ערבי יין מודרכים אצלכם בבית · תל אביב והמרכז</p>
+      </div>
+      <nav aria-label="ניווט תחתון">
+        <a href="#about">מי אני</a>
+        <a href="#experience">החוויה</a>
+        <a href="#pricing">מסלולים</a>
+        <a href="#faq">שאלות</a>
+      </nav>
+    </div>
+    <p class="legal">© <span id="yr" class="n">2026</span> זיו רון · שתייה מופרזת מסכנת חיים · אין למכור אלכוהול לקטינים</p>
+  </div>
+</footer>
+
+<div class="dock">
+  <span>ערב יין אצלכם בבית<br><span class="n">₪200–300</span> לאדם</span>
+  <a class="btn btn--wa" href="https://wa.me/972585250201?text=%D7%94%D7%99%D7%99%20%D7%96%D7%99%D7%95%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A4%D7%A8%D7%98%D7%99%D7%9D%20%D7%A2%D7%9C%20%D7%A2%D7%A8%D7%91%20%D7%99%D7%99%D7%9F">לתאם ערב</a>
+</div>
+
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"LocalBusiness",
+  "@id":"https://ziv12008.github.io/Zivi-s-Tasting/#business",
+  "name":"זיו רון · טעימות יין פרטיות",
+  "description":"ערבי יין פרטיים מודרכים אצל הלקוח בבית, כולל טעימה עיוורת, גלגל ארומות ודף טעימה אישי לכל אורח.",
+  "url":"https://ziv12008.github.io/Zivi-s-Tasting/",
+  "telephone":"+972-58-525-0201",
+  "image":"https://ziv12008.github.io/Zivi-s-Tasting/og.jpg",
+  "priceRange":"₪₪",
+  "currenciesAccepted":"ILS",
+  "areaServed":{"@type":"Place","name":"תל אביב והמרכז"},
+  "address":{"@type":"PostalAddress","addressRegion":"תל אביב והמרכז","addressCountry":"IL"},
+  "founder":{"@type":"Person","name":"זיו רון","jobTitle":"מנחה טעימות יין"},
+  "makesOffer":[
+    {"@type":"Offer","name":"טעימת יין פרטית — מסלול קלאסית","price":"200","priceCurrency":"ILS","description":"4–5 יינות נבחרים, טעימה מודרכת מלאה כשלוש שעות, טעימה עיוורת, גלגל ארומות ודף טעימה לכל אורח."},
+    {"@type":"Offer","name":"טעימת יין פרטית — מסלול פרימיום","price":"300","priceCurrency":"ILS","description":"4–5 יינות מהשורה הראשונה, אותו ליווי מלא, טעימה עיוורת ברמה מאתגרת יותר."}
+  ]
+}
+</script>
+
+<script>
+document.getElementById('yr').textContent = new Date().getFullYear();
+
+/* גילוי בגלילה — רק כשאין תמיכה ב-animation-timeline (בעיקר Firefox).
+   מוסיפים .io ל-<html> רק כאן, כדי שבלי JS התוכן תמיד גלוי. */
+(function(){
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  if (window.CSS && CSS.supports && CSS.supports('animation-timeline: view()')) return;
+  if (!('IntersectionObserver' in window)) return;
+
+  document.documentElement.classList.add('io');
+  var io = new IntersectionObserver(function(es){
+    es.forEach(function(e){
+      if (e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
+    });
+  }, { rootMargin:'0px 0px -10% 0px', threshold:.12 });
+
+  document.querySelectorAll('.reveal').forEach(function(el){ io.observe(el); });
+})();
+</script>
+</body>
+</html>
